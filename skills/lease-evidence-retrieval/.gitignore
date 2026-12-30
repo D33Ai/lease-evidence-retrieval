@@ -1,0 +1,12 @@
+# Only the distributed skill files belong in version control.
+# Keep personal data outside the checkout. Ignore rules cannot protect edits to tracked files.
+*
+!/.gitignore
+!/SKILL.md
+!/LICENSE
+!/assets/
+!/assets/example.json
+!/scripts/
+!/scripts/search.py
+!/scripts/retrieval.py
+!/scripts/schema.sql

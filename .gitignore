@@ -2,3 +2,19 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+
+# Keep local inputs and reports out of public commits.
+private/
+*.local.json
+*.local.jsonl
+*.local.csv
+*.local.txt
+*.local.md
+*.local.pdf
+*.local.xlsx
+.env.*
+*.key
+*.pem
+.venv/
+*.sqlite*
+*.db

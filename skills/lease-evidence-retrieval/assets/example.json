@@ -1,0 +1,20 @@
+{
+  "scope": {"reader": "sam", "workspace": "oak", "asset": "A", "as_of": "2026-06-01"},
+  "memberships": [
+    {"reader": "sam", "workspace": "oak", "asset": "A", "role": "reader"},
+    {"reader": "lee", "workspace": "oak", "asset": "A", "role": "reviewer"}
+  ],
+  "clauses": [
+    {"source": "O4", "workspace": "oak", "asset": "A", "clause": "rent", "effective": "2025-01-01", "audience": "team", "body": "Base rent increases by 3% each January."},
+    {"source": "O8", "workspace": "oak", "asset": "A", "clause": "negotiation", "effective": "2026-01-01", "audience": "reviewers", "body": "Negotiation target for annual base rent increases is 4%."},
+    {"source": "O5", "workspace": "oak", "asset": "A", "clause": "repairs", "effective": "2025-01-01", "audience": "team", "body": "The owner pays for roof repairs."},
+    {"source": "O6", "workspace": "oak", "asset": "A", "clause": "deposit", "effective": "2025-01-01", "audience": "team", "body": "The security deposit is due at signing."},
+    {"source": "O7", "workspace": "oak", "asset": "A", "clause": "deposit", "effective": "2026-05-01", "audience": "reviewers", "body": "The security deposit is waived after credit review."}
+  ],
+  "questions": [
+    "What are the base rent increases?",
+    "Who pays for roof repairs and inspection?",
+    "Is the security deposit waived?"
+  ],
+  "k": 1
+}

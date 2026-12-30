@@ -1,21 +1,48 @@
 # Lease Evidence Retrieval
 
-**Which lease clause can this reader see?**
+Find the lease language a reader can see on a given date. Ask up to 25 questions at once and get exact quotes, source IDs and effective dates. The search selects the applicable amendment and checks access before ranking excerpts.
+
+## Try the offline skill
+
+Run the fictional example with Python 3.11+ and SQLite 3.25+. It uses only the standard library and an in-memory database. No API key or network connection is needed.
+
+```sh
+git clone --depth 1 https://github.com/D33Ai/lease-evidence-retrieval.git
+cd lease-evidence-retrieval
+python3 skills/lease-evidence-retrieval/scripts/search.py --demo
+```
+
+| Question | What the example returns |
+| --- | --- |
+| How much does base rent increase? | **O4** · “Base rent increases by 3% each January.” |
+| Who pays for roof repairs and inspection? | **O5** · The owner pays for repairs. The script flags `inspection` as missing from the quote. |
+| Is the deposit waived? | **Abstain** · No supporting excerpt in this scope. |
+
+**Use with an agent.** Copy the entire [lease-evidence-retrieval folder](skills/lease-evidence-retrieval) into your agent’s skills directory. Keep the scripts and example alongside [SKILL.md](skills/lease-evidence-retrieval/SKILL.md). Try “Run the lease evidence demo. Cite each supported answer and flag anything the quotes leave unresolved.”
+
+**Use your own data.** Adapt the [sample JSON](skills/lease-evidence-retrieval/assets/example.json) outside the repository, following the [input rules](skills/lease-evidence-retrieval/SKILL.md#run-the-search). Supply a trusted membership snapshot and revision history. Choose a file or standard input.
+
+```sh
+python3 skills/lease-evidence-retrieval/scripts/search.py --input /path/to/request.json
+python3 skills/lease-evidence-retrieval/scripts/search.py --input - < /path/to/request.json
+```
+
+Results follow question order. Each contains candidate citations or an abstention. Missing query terms help identify gaps, but a word match alone cannot establish the answer. Invalid input exits with code 2 and no partial results.
+
+**Privacy boundary.** The local operator controls the data and can read the whole file. The script trusts the supplied identity, memberships and date. For a multi-user corpus, run the CLI in a trusted service that authenticates the reader and controls the export. Give an approved agent only the permitted results. Never let the agent read the multi-user corpus or choose the scope. Keep private inputs and outputs out of source control. Results can include exact lease text and words from the questions.
+
+## Reproduce the benchmark
 
 An analyst asks how much base rent increases each year. The lease says **3%**. A restricted negotiation note mentions **4%** and matches more words in the question. A search that takes the first hit and then checks permissions returns nothing. Searching only the clauses the analyst can read brings back the lease.
 
-This experiment isolates the retrieval step of a retrieval-augmented generation (RAG) system. It uses 11 invented records, two workspaces and 14 labeled questions. Everything runs locally with Python and an in-memory SQLite database. There are no model calls or client documents.
-
-## Run it
-
-Use Python 3.11 or newer with SQLite 3.25 or newer. From the repository root, run
+The original experiment uses 11 invented records, two workspaces and 14 labeled questions. Run the comparison and tests from the repository root.
 
 ```sh
 python3 evaluate.py
 python3 -m unittest -v
 ```
 
-[Retrieval code](retrieval.py) · [Synthetic records](fixtures.py) · [Questions and scoring](evaluate.py) · [Tests](test_retrieval.py)
+[Retrieval code](retrieval.py) · [Synthetic records](fixtures.py) · [Questions and scoring](evaluate.py) · [Retrieval tests](test_retrieval.py) · [Skill tests](test_skill.py)
 
 ## What changed when we moved the filter?
 
